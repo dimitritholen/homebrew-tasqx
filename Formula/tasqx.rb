@@ -4,7 +4,7 @@ class Tasqx < Formula
   # No `version`: Homebrew scans it out of the URL, and `brew audit` rejects
   # the field as redundant — the first check a tap maintainer runs, failing on
   # the formula this script exists to produce. Verified rather than assumed:
-  # with the line gone, `brew info --json` still reports 0.14.0.
+  # with the line gone, `brew info --json` still reports 0.16.0.
   #
   # Not an OSI-approved license, so homebrew-core is not a route this can ever
   # take. A tap is the whole distribution story, and that is a licensing
@@ -13,24 +13,29 @@ class Tasqx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.14.0/tasqx-v0.14.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0cdfa6964695a9338f902fbb3a3bf241b21abb26fcd02c661d10597d36700986"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.16.0/tasqx-v0.16.0-aarch64-apple-darwin.tar.gz"
+      sha256 "c0389ec1b470b9e1d2db4de2b71b5f8521035d8b4c3d4328bd87e6c4d801b0ae"
     end
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.14.0/tasqx-v0.14.0-x86_64-apple-darwin.tar.gz"
-      sha256 "2cf905c3a48a7e59222e4816fc820f50f3aaf4bfdab8f74fe2494a6d80c286bf"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.16.0/tasqx-v0.16.0-x86_64-apple-darwin.tar.gz"
+      sha256 "f4f99bf24d538b26ff88fc5b6e7b22cf5a0ce32bd704fb248243f3605b62c6cf"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.14.0/tasqx-v0.14.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ab47f8f633ea1bf5710895f54c93e89741522bb803b209bc16bb878c9c27179a"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.16.0/tasqx-v0.16.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "03320d9e8d6f3da1c01911f32a506c0a5c30b8b1771ebbd4fbe6260e278772ab"
     end
   end
 
   def install
     bin.install "tasqx"
+    # Connectors for : it shells out to  on
+    # PATH, so leaving them out of  would make  a
+    #  that can never find a remote.
+    bin.install "tasqx-remote-dir"
+    bin.install "tasqx-remote-r2"
 
     # Generated HERE, by the binary brew has just installed, and deliberately
     # NOT copied out of the archive's own `completions/` directory.
