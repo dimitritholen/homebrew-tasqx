@@ -4,7 +4,7 @@ class Tasqx < Formula
   # No `version`: Homebrew scans it out of the URL, and `brew audit` rejects
   # the field as redundant — the first check a tap maintainer runs, failing on
   # the formula this script exists to produce. Verified rather than assumed:
-  # with the line gone, `brew info --json` still reports 0.17.0.
+  # with the line gone, `brew info --json` still reports 0.18.0.
   #
   # Not an OSI-approved license, so homebrew-core is not a route this can ever
   # take. A tap is the whole distribution story, and that is a licensing
@@ -13,27 +13,27 @@ class Tasqx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.17.0/tasqx-v0.17.0-aarch64-apple-darwin.tar.gz"
-      sha256 "88a77bf13154f72d9b990cead16502bb52859977d9bacd578113985eb497cc53"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.18.0/tasqx-v0.18.0-aarch64-apple-darwin.tar.gz"
+      sha256 "bf39506e2c77bcf964acbbff2070cd5a7def9ee21b878efd56052fdc91268eac"
     end
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.17.0/tasqx-v0.17.0-x86_64-apple-darwin.tar.gz"
-      sha256 "bf3782457f01b4ef47ec3a647cfeec5314216bd789cb646791914d2448a3c2cb"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.18.0/tasqx-v0.18.0-x86_64-apple-darwin.tar.gz"
+      sha256 "fdf3086682284d8a56c002598d36f1a8a86891da240af201ba6043d02b249e80"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.17.0/tasqx-v0.17.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "483ca3a50e5ac38e457b58dedae1d6a461bdba2edb0b3172a14d8d4e7b4d7e8a"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.18.0/tasqx-v0.18.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "eda19e5375c5f8b7befa7b5866065e7a748cfc55c2aced4cc5eeb0745dfa4f6c"
     end
   end
 
   def install
     bin.install "tasqx"
-    # Connectors for : it shells out to  on
-    # PATH, so leaving them out of  would make  a
-    #  that can never find a remote.
+    # Connectors for `tasqx sync`: it shells out to `tasqx-remote-<name>` on
+    # PATH, so leaving them out of `bin` would make `brew install tasqx` a
+    # `tasqx sync setup` that can never find a remote.
     bin.install "tasqx-remote-dir"
     bin.install "tasqx-remote-r2"
 
