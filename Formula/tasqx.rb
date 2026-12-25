@@ -4,7 +4,7 @@ class Tasqx < Formula
   # No `version`: Homebrew scans it out of the URL, and `brew audit` rejects
   # the field as redundant — the first check a tap maintainer runs, failing on
   # the formula this script exists to produce. Verified rather than assumed:
-  # with the line gone, `brew info --json` still reports 0.19.0.
+  # with the line gone, `brew info --json` still reports 0.20.0.
   #
   # Not an OSI-approved license, so homebrew-core is not a route this can ever
   # take. A tap is the whole distribution story, and that is a licensing
@@ -13,19 +13,19 @@ class Tasqx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.19.0/tasqx-v0.19.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0e5bd8abe429f808a069af6372f9bc43089ec90be0fab09a95364dbd3945ab88"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.20.0/tasqx-v0.20.0-aarch64-apple-darwin.tar.gz"
+      sha256 "15ba4fb0c262f8aefd9f56ad4186fc052d8225e78540d83844922a06c6f5907f"
     end
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.19.0/tasqx-v0.19.0-x86_64-apple-darwin.tar.gz"
-      sha256 "283cc07d28cf5c24d1ef9f6707d71f21deb41675b48a807c7b665aeb979d8e57"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.20.0/tasqx-v0.20.0-x86_64-apple-darwin.tar.gz"
+      sha256 "596495da2428c7458c76116ebccd2907b47cd7c66f253443e4b69d3eaac3e45d"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/dimitritholen/tasqx/releases/download/v0.19.0/tasqx-v0.19.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ee11c9b8a97e451e7281cb2b3460ddb9c50250341e5c6c65a931e45f1c80a735"
+      url "https://github.com/dimitritholen/tasqx/releases/download/v0.20.0/tasqx-v0.20.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "628a1211fc16c0132c09a8db99c34015c2a2f97007e7531f2e6deafaf7fe37f4"
     end
   end
 
